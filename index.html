@@ -6,11 +6,11 @@
   <title>Faccio's Bar · Bar, pub e cucina a Sommacampagna</title>
   <meta name="description" content="Bar-pub con cucina in Via Carrari 46 a Sommacampagna (VR). Hamburger, panini, taglieri e birre. Aperti dalle 17, cucina fino all'1:30 nel weekend. Asporto e consegna.">
   <meta name="theme-color" content="#15110d">
-  <link rel="canonical" href="https://facciosbar.netlify.app/">
+  <link rel="canonical" href="https://facciossito.vercel.app/">
   <meta property="og:type" content="restaurant">
   <meta property="og:title" content="Faccio's Bar · Sommacampagna">
   <meta property="og:description" content="Bar, pub e cucina in Via Carrari 46 a Sommacampagna.">
-  <meta property="og:image" content="https://facciosbar.netlify.app/img/bancone.webp">
+  <meta property="og:image" content="https://facciossito.vercel.app/img/bancone.webp">
   <meta property="og:locale" content="it_IT">
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -27,7 +27,7 @@
       }
     } catch (e) {}
   </script>
-</head>
+<link rel="stylesheet" href="css/v5.css"></head>
 <body>
   <!-- Filtro delle venature del legno dell'insegna -->
   <svg class="definizioni-svg" aria-hidden="true" focusable="false">
@@ -82,9 +82,9 @@
           </div>
         </div>
         <p class="hero__sottotitolo" data-entra style="--i:1">Bar, pub e cucina in Via Carrari, Sommacampagna</p>
-        <p class="intro" data-entra style="--i:2">Aperti dalle 17, la cucina va fino all'1:30 nel weekend. Si mangia qui, si porta a casa o te lo portiamo noi.</p>
+        <p class="intro" data-entra style="--i:2">Dal lunedì al sabato dalle 17. Cucina fino all’1:30 il venerdì e il sabato.</p>
         <div class="bottoni" data-entra style="--i:4">
-          <a class="bottone bottone--primario" href="menu.html">Guarda il menu</a>
+          <a class="bottone bottone--primario" href="menu.html">Ordina ora</a><button type="button" class="bottone bottone--secondario" data-book>Prenota un tavolo</button>
           <a class="bottone bottone--secondario" data-indicazioni href="#orari" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
             Indicazioni
@@ -145,7 +145,7 @@
           <div>
             <p class="occhiello">Al bancone</p>
             <h2 id="bere-titolo">Da bere</h2>
-            <p class="intro">Aperitivo ogni sera dalle 17 alle 21, con gli snack. E una scelta di birre e alcolici ampia, con qualche etichetta che non trovi ovunque.</p>
+            <p class="intro">Aperitivo dal lunedì al sabato dalle 17 alle 21, con gli snack. E una scelta di birre e alcolici ampia, con qualche etichetta che non trovi ovunque.</p>
           </div>
           <a class="link-freccia" href="drink.html">La carta dei drink <span aria-hidden="true">→</span></a>
         </div>
@@ -163,7 +163,7 @@
           </div>
           <div class="locale__testo">
             <p class="intro">Faccio's è un bar-pub con cucina a Sommacampagna. Dentro trovi griglie di ferro, mattoni a vista, tavoli in legno e una cucina che lavora fino a tardi.</p>
-            <p>Le cose che ci riescono meglio: <strong>hamburger fatti come si deve</strong> e una <strong>scelta di birre e alcolici</strong> ampia, con qualche etichetta che non trovi ovunque. Passa per l'aperitivo (ogni sera dalle 17 alle 21, con gli snack), resta per un burger.</p>
+            <p>Le cose che ci riescono meglio: <strong>hamburger fatti come si deve</strong> e una <strong>scelta di birre e alcolici</strong> ampia, con qualche etichetta che non trovi ovunque. Passa per l'aperitivo (dal lunedì al sabato dalle 17 alle 21, con gli snack), resta per un burger.</p>
           </div>
         </div>
         <div class="galleria" id="galleria"></div>
@@ -259,7 +259,7 @@
         </div>
       </div>
       <div class="piede__fondo">
-        <span>© <span data-anno></span> <span data-ragione-sociale></span> · P.IVA <span data-piva></span></span>
+        <span>© <span data-anno></span> <span data-ragione-sociale></span><span data-vat> · P.IVA <span data-piva></span></span></span>
         <span><a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a></span>
       </div>
     </div>
@@ -294,11 +294,18 @@
 
   <script src="dati/locale.js"></script>
   <script src="dati/orari.js"></script>
-  <script src="dati/menu.js"></script>
-  <script src="dati/drink.js"></script>
+  
+  
   <script src="dati/galleria.js"></script>
   <script src="dati/recensioni.js"></script>
-  <script src="js/sito.js"></script>
-  <script src="js/panino.js"></script>
+  
+  
+
+<script src="dati/menu.js"></script>
+<script src="dati/drink.js"></script>
+<script src="dati/novita.js"></script>
+<script src="js/sito.js"></script>
+<script src="js/panino.js"></script>
+<script src="js/v5.js"></script><script src="js/lingue.js"></script>
 </body>
 </html>

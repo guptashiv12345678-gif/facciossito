@@ -37,7 +37,7 @@ window.LOCALE = {
   schedaGoogle: "https://share.google/3FOWPwCmDald0x6dL",
 
   // Indirizzo del sito una volta online (aggiornalo quando hai il dominio)
-  sitoUrl: "https://facciosbar.netlify.app",
+  sitoUrl: location.protocol.startsWith("http") ? location.origin : "",
 
   // Servizi: scrivi solo quelli veri. Appaiono nella sezione "Dove siamo".
   servizi: [

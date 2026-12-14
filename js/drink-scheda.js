@@ -37,7 +37,7 @@
   }
   function pulito(s) { return String(s || "").replace(/\s*\[DA [^\]]*\]/g, ""); } // senza segnaposto
   function euro(p) {
-    if (typeof p !== "number") return '<span class="da-inserire">€ ?</span>';
+    if (typeof p !== "number") return '<small>Prezzo al banco</small>';
     return (p % 1 === 0 ? String(p) : p.toFixed(2).replace(".", ",")) + " €";
   }
   function el(nome, attributi, padre) {

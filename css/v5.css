@@ -1,0 +1,76 @@
+[hidden]{display:none!important}
+.testata__logo img{filter:brightness(1.65);border:1px solid #e6ad5555}
+.navigazione ul{gap:16px}
+.gold,.tools button,.search button,.add,.dismiss{border:0;border-radius:12px;background:#edb559;color:#201509;padding:.65rem 1rem;font:600 .92rem var(--font-testo);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:42px}
+.gold:hover,.add:hover,.tools button:hover,.search button:hover{background:#ffcf80;color:#181009}
+[data-cart]{white-space:nowrap}
+.testata .testata__chiama{background:transparent;color:#ffe4b9;border:1px solid #675441}
+.hero{min-height:min(76svh,740px);background:#100d09}
+.hero .insegna{filter:brightness(1.48)}
+
+
+.hero__contenuto{padding-block:52px 44px}
+.hero__sottotitolo,.hero .intro{max-width:48ch}
+.dismiss{position:absolute;top:14px;right:14px;z-index:5;background:#17100cdc;color:white;border:1px solid #ffffff50;font-size:13px}
+#toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);border-radius:16px;box-shadow:0 12px 30px #130e0930;background:#241a10;color:white;padding:14px 22px;z-index:80;width:max-content;max-width:90%}
+.search,.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block:16px}
+.search :is(input,select),.tools input,.pop :is(input:not([type=checkbox]),select),#jump{min-width:0;background:#fffaf1;border:1px solid #bba78e;color:#2a1e13;border-radius:10px;font:inherit;padding:10px 12px;min-height:44px}
+.search input,.tools input{flex:1;min-width:min(100%,240px)}
+.search output{font-size:.88rem}
+.search button,.tools button{background:#513b29;color:white}
+.indice ul{flex-wrap:wrap;overflow:visible}
+#jump{display:none}
+.menu{max-width:1150px}
+.piatti{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.piatto,.piatto:last-child{grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:10px;padding:22px;border-radius:18px;border:1px solid #61462922;background:#fffbf4;box-shadow:0 5px 15px #52341106;transition:box-shadow .25s}
+.piatto:hover{box-shadow:0 9px 24px #52341113}
+.piatto p,.piatto--foto p{grid-column:1/-1}
+.piatto .badge,.piatto--foto .badge,.flag{grid-column:1;align-self:center;justify-self:start;margin:0;color:#833e18;font-weight:650}
+.piatto .prezzo{color:#874416}
+.piatto__foto{grid-column:1/-1;grid-row:auto;width:100%;height:190px;background:black}
+[data-carta] .piatto__foto,.cocktail{object-fit:contain;width:100%;height:250px;background:#000}
+.add{justify-self:end;grid-column:2;align-self:end;margin-top:8px}
+.piatto__foto,.forte__foto,.galleria img{cursor:zoom-in}
+.pop{background:#19130e;border:1px solid #ffcd7933;color:#fff4df;margin:auto;padding:32px;border-radius:22px;width:min(540px,94vw);max-height:92dvh}
+.pop::backdrop{background:#090502cd;backdrop-filter:blur(5px)}
+.pop h2{font-size:1.75rem;color:#ffe4b9;margin:0 40px 18px 0}
+.pop label{display:block;margin:10px 0}
+.pop :is(input:not([type=checkbox]),select){width:100%;display:block}
+.pop .tools{justify-content:space-between;flex-wrap:nowrap}
+.pop .dismiss{font-size:22px;padding:6px 14px}
+.zoom,.mixpic{width:100%;max-height:62dvh;object-fit:contain;background:black;border-radius:10px}
+.mixpic{height:24dvh}
+.cinema{padding:0;height:85dvh;background:black;overscroll-behavior:contain}
+.cinema .dismiss{position:sticky;float:right;top:8px;right:10px}
+.track{height:340dvh}
+.track>div{position:sticky;top:0;display:grid;justify-items:center;gap:8px;padding:12px}
+.track video{height:60dvh;width:100%;object-fit:contain}
+.track input[type=range]{accent-color:#edb559;background:none;padding:0}
+.gioco.soloOrdine[open]{grid-template-areas:"testa" "comandi" "piede";grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto;max-width:730px}
+.soloOrdine .gioco__scena{display:none}
+#delivery{font-weight:bold;color:#edb559}
+@media(min-width:901px){.categoria{scroll-margin-top:125px}}
+@media(max-width:1100px){.testata__chiama{display:none!important}.navigazione ul{gap:10px}.testata__riga{gap:10px}.navigazione a{font-size:13px}}
+@media(max-width:900px){#indice{display:none}#jump{display:block;width:100%}.indice{padding:8px 0}.hero__contenuto{padding-top:74px}.piatti{grid-template-columns:1fr}.testata__logo{gap:6px}.testata__logo img{width:36px;height:36px}.hero__foto{opacity:1}.hero:before{background:linear-gradient(#130e0966,#130e09f5)}.piatto{padding:16px}.piatto h3{font-size:1.1rem}.hero .bottoni{gap:8px}.hero .bottone{padding:12px}.pop{padding:20px}.cinema{padding:0}}
+@media(max-width:420px){[data-cart]{font-size:.8rem;padding:8px}.testata__logo span{font-size:1rem}.tools button{padding:7px 10px}.hero__contenuto{padding-block:48px 24px}}
+.languages{display:flex;gap:14px;font-size:.88rem;margin-top:18px}.languages a{text-underline-offset:4px}.hero .languages{color:#fff3dc}
+.piatto{grid-template-rows:auto auto;align-content:start}
+.piatto .add{margin-top:auto}
+.piatto:has(.add):not(:has(.badge,.flag)) .add{grid-column:1/-1}
+@media(min-width:901px) and (max-width:1020px){.testata__logo span{display:none}}
+.testa-pagina{padding:24px 0 0}.testa-pagina .contenitore{position:relative}
+.testa-pagina .languages{position:absolute;top:10px;right:20px;margin:0}
+@media(min-width:768px){.testa-pagina .languages{right:32px}} /* come il margine di .contenitore */
+.testa-pagina .occhiello{display:none}.testa-pagina .cambia-carta{margin-bottom:14px}
+.testa-pagina h1{font-size:clamp(2rem,4vw,3rem);margin-bottom:5px}
+.testa-pagina .intro{margin-bottom:6px;max-width:90ch;font-size:1rem}
+.testa-pagina .stato{margin:0}.categoria{padding-top:22px}.categoria__testa{margin-bottom:18px}
+@media(max-width:440px){.testa-pagina .languages{gap:9px;font-size:13px}.cambia-carta a{padding:8px 10px}}
+@media(max-width:350px){.testa-pagina .languages{position:static;margin-top:8px}}
+.piatto{display:flex;flex-direction:column;align-items:flex-start}
+.piatto .prezzo{text-align:left;font-size:1.15rem}
+.piatto .add{align-self:flex-end}
+.piatto .badge,.piatto .flag{align-self:flex-start}
+.piatto h3{line-height:1.2}
+@media(min-width:901px){.piatto{position:relative;padding-bottom:76px}.piatto .add{position:absolute;bottom:18px;right:20px}.piatto .prezzo{position:absolute;left:22px;bottom:24px}}
+@media(max-width:900px){.piatto{display:grid;grid-template-columns:1fr auto}.piatto .prezzo{text-align:right}.piatto .add{justify-self:end}}

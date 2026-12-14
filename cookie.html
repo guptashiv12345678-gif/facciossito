@@ -6,17 +6,17 @@
   <title>Cookie policy · Faccio's Bar</title>
   <meta name="description" content="Cookie policy del sito di Faccio's Bar, Sommacampagna.">
   <meta name="theme-color" content="#15110d">
-  <link rel="canonical" href="https://facciosbar.netlify.app/cookie.html">
+  <link rel="canonical" href="https://facciossito.vercel.app/cookie.html">
   <meta property="og:type" content="restaurant">
   <meta property="og:title" content="Faccio's Bar · Sommacampagna">
   <meta property="og:description" content="Burger, birre e cucina fino a tardi in Via Carrari 46.">
-  <meta property="og:image" content="https://facciosbar.netlify.app/img/bancone.webp">
+  <meta property="og:image" content="https://facciossito.vercel.app/img/bancone.webp">
   <meta property="og:locale" content="it_IT">
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preload" href="font/bitter.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="css/stile.css">
-</head>
+<link rel="stylesheet" href="css/v5.css"></head>
 <body>
   <a class="salta" href="#contenuto">Vai al contenuto</a>
 
@@ -45,23 +45,23 @@
 
     <h1>Cookie policy</h1>
     <p class="da-inserire">BOZZA: da far verificare a un consulente privacy prima della pubblicazione.</p>
-    <p>Ultimo aggiornamento: 9 dicembre 2026</p>
+    <p>Ultimo aggiornamento: 14 dicembre 2026</p>
 
     <h2>In breve</h2>
-    <p><strong>Questo sito non usa cookie</strong>, né tecnici né di profilazione. Per questo non ti mostriamo nessun banner. Il sito salva solo, nella memoria della scheda del browser, un segno per non ripetere l'animazione d'ingresso: si cancella da solo quando chiudi la scheda. I caratteri tipografici sono salvati sul nostro sito e non vengono scaricati da Google.</p>
+    <p><strong>Questo sito non usa cookie</strong>, né tecnici né di profilazione. Per questo non ti mostriamo nessun banner. Il sito salva, nella memoria della scheda del browser, un segno per non ripetere l'animazione d'ingresso: si cancella da solo quando chiudi la scheda. I caratteri tipografici sono salvati sul nostro sito e non vengono scaricati da Google.</p>
 
     <h2>Contenuti di terze parti, solo se li attivi tu</h2>
     <p><strong>Google Maps</strong>: la mappa nella sezione "Orari e dove" non si carica da sola. Si carica solo se premi "Mostra la mappa". Da quel momento Google può installare cookie e raccogliere dati secondo la propria <a href="https://policies.google.com/privacy?hl=it" rel="noopener">informativa privacy</a>.</p>
     <p><strong>WhatsApp e Google Maps (Indicazioni)</strong>: i pulsanti aprono le app o i siti esterni. Lì valgono le regole di quei servizi.</p>
 
-    <h2>Statistiche</h2>
-    <p>Al momento il sito non usa statistiche. <span class="da-inserire">[Se attivate Plausible Analytics: non usa cookie e non traccia le persone tra siti diversi; aggiornare questo paragrafo.]</span></p>
+    <h2>Memoria del dispositivo</h2><p>Il carrello conserva prodotti e personalizzazioni nel browser fino allo svuotamento o alla cancellazione dei dati del sito. Nome di contatto, indirizzo e note non vengono salvati nel carrello permanente. Se condividi una ricetta, il link comprende il nome del panino e gli ingredienti.</p><h2>Statistiche</h2>
+    <p>Al momento il sito non usa statistiche.</p>
 
     <h2>Come gestire i cookie nel browser</h2>
     <p>Puoi cancellare o bloccare i cookie dalle impostazioni del tuo browser (Chrome, Safari, Firefox, Edge).</p>
 
     <h2>Contatti</h2>
-    <p>Per domande scrivi a <span class="da-inserire">[DA INSERIRE email]</span>. Per tutto il resto vedi la <a href="privacy.html">privacy policy</a>.</p>
+    <p>Per domande contattaci <span data-contact>al 340 495 5206</span>. Per tutto il resto vedi la <a href="privacy.html">privacy policy</a>.</p>
     </div>
   </main>
 
@@ -93,7 +93,7 @@
         </div>
       </div>
       <div class="piede__fondo">
-        <span>© <span data-anno></span> <span data-ragione-sociale></span> · P.IVA <span data-piva></span></span>
+        <span>© <span data-anno></span> <span data-ragione-sociale></span><span data-vat> · P.IVA <span data-piva></span></span></span>
         <span><a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a></span>
       </div>
     </div>
@@ -101,6 +101,31 @@
 
   <script src="dati/locale.js"></script>
   <script src="dati/orari.js"></script>
-  <script src="js/sito.js"></script>
+  
+<dialog class="gioco" id="gioco" aria-labelledby="gioco-titolo">
+    <div class="gioco__testa">
+      <h2 class="gioco__titolo" id="gioco-titolo">Componi il tuo panino</h2>
+      <button class="gioco__chiudi" id="gioco-chiudi" type="button" aria-label="Chiudi il gioco"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="gioco__scena">
+      <svg class="gioco__disegno" id="gioco-disegno" viewBox="0 0 400 320" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="gioco-descrizione"></svg>
+      <p class="sr-only" id="gioco-descrizione"></p>
+      <p class="gioco__conta" id="gioco-conta"></p>
+    </div>
+    <div class="gioco__comandi" id="gioco-comandi"></div>
+    <div class="gioco__piede">
+      <p class="gioco__totale">Totale <strong id="gioco-totale" aria-live="polite">—</strong></p>
+      <div class="gioco__navigazione">
+        <button class="bottone bottone--vuoto" id="gioco-indietro" type="button">Indietro</button>
+        <button class="bottone" id="gioco-avanti" type="button">Avanti</button>
+      </div>
+    </div>
+  </dialog>
+<script src="dati/menu.js"></script>
+<script src="dati/drink.js"></script>
+<script src="dati/novita.js"></script>
+<script src="js/sito.js"></script>
+<script src="js/panino.js"></script>
+<script src="js/v5.js"></script>
 </body>
 </html>

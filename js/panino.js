@@ -76,7 +76,7 @@
     var dicePane = b.pani && b.pani.length > 1 && !/piadina o panino/i.test(b.nome);
     var prima = nomeBase() + (dicePane ? " (" + minuscolo(NOMI_PANI[stato.pane]) + ")" : "") +
       (r && b.ripieni.length > 1 ? " con " + minuscolo(r.nome) : "");
-    var out = [[prima, b.prezzo + (r ? r.extra : 0)]];
+    var out = [[(stato.titolo ? stato.titolo+" · " : "")+prima, b.prezzo + (r ? r.extra : 0)]];
     var viste = {};
     stato.aggiunte.forEach(function (k) {
       if (viste[k]) return; viste[k] = true;
@@ -504,7 +504,7 @@
   }
 
   function mostraPasso(passo, focus) {
-    stato.passo = passo;
+    stato.passo = passo; dialogo.classList.toggle("soloOrdine",["ordine","bancone"].includes(passo)&&!ordine.panini.length);
     dialogo.setAttribute("data-passo", passo);
     if (passo === "base") passoBase();
     else if (passo === "aggiunte") passoAggiunte();
@@ -518,6 +518,15 @@
     } else if (passo === "ordine" || passo === "bancone") { var v2 = stato; disegna(); stato = v2; }
     piede();
     aggiornaTotale();
+    sync();
+    if(passo==='aggiunte'){
+      comandi.querySelector('h3').insertAdjacentHTML('afterend','<div class="tools"><input id="nickname" aria-label="Nome del panino" maxlength="32" placeholder="Dai un nome al panino" value="'+esc(stato.titolo)+'"><button id="random">Sorprendimi</button><button id="share">Copia link</button></div>');
+      comandi.querySelectorAll('[data-voce]').forEach(x=>x.draggable=true)
+    }
+    if(passo==='ordine'){
+      if(righeOrdine().length)comandi.querySelector('h3').insertAdjacentHTML('afterend','<div class="tools"><button id="empty">Svuota carrello</button><button id="toform">Vai ai dati</button></div>');
+      totalDelivery()
+    }
     if (focus) {
       comandi.scrollTop = 0;
       var h = comandi.querySelector("h3");
@@ -592,7 +601,7 @@
 
   // Piatti del menu che si possono aggiungere (tutto tranne "Crea il tuo panino")
   var PIATTI = {}, CATEGORIE_EXTRA = [];
-  M.categorie.forEach(function (c, ci) {
+  M.categorie.concat(window.DRINK.categorie.map(c=>({...c,piatti:c.drink}))).forEach(function (c, ci) {
     if (c.id === "componibili") return;
     var voci = [];
     (c.piatti || []).forEach(function (p, pi) {
@@ -631,11 +640,17 @@
     if (!r.length) return '<p class="gioco__aiuto">L\'ordine è vuoto.</p>';
     return '<ul class="riepilogo' + (grande ? " riepilogo--grande" : "") + '">' + r.map(function (x) {
       return "<li><span>" + esc(x[0]) + "</span><span>" + euro(arrot(x[1])) + "</span></li>";
-    }).join("") + '<li class="riepilogo__totale"><span>Totale</span><span>' + euro(totaleOrdine()) + "</span></li></ul>";
+    }).join("") + '<li class="riepilogo__totale"><span>Subtotale</span><span>' + euro(totaleOrdine()) + "</span></li></ul>";
   }
 
+  function totalDelivery(){
+    const charge=ordine.form.modo==='consegna' && righeOrdine().length ? COSTO_CONSEGNA : 0;
+    const sum=euro(arrot(totaleOrdine()+charge));
+    $('gioco-totale').textContent=sum;
+    $('delivery').textContent=(charge?'Consegna +'+euro(charge)+' · ':'')+'Totale '+sum;
+  }
   function passoOrdine() {
-    var f = ordine.form, html = '<h3 class="gioco__passo">3 · Il tuo ordine</h3>';
+    var f = ordine.form, html = '<h3 class="gioco__passo">Il tuo carrello</h3>';
     // I panini composti
     if (ordine.panini.length) {
       html += '<ul class="ordine-panini">' + ordine.panini.map(function (p, i) {
@@ -678,12 +693,14 @@
     comandi.innerHTML = html;
 
     var form = $("gioco-ordine");
+    if($("toform"))$("toform").onclick=()=>form.scrollIntoView({block:"start"});
+    $("g-note").parentElement.insertAdjacentHTML('beforebegin','<div class="campo"><label for="time">Orario desiderato · da confermare</label><input id="time" type="time" value="'+esc(f.time)+'"></div><p id="delivery" aria-live="polite"></p>');
     form.addEventListener("input", function () {
-      f.nome = $("g-nome").value; f.via = $("g-via").value; f.note = $("g-note").value;
+      f.time=$("time").value; f.nome = $("g-nome").value; f.via = $("g-via").value; f.note = $("g-note").value;
     });
     form.addEventListener("change", function () {
       f.modo = form.querySelector('input[name="g-modo"]:checked').value;
-      $("g-via-campo").hidden = f.modo !== "consegna";
+      $("g-via-campo").hidden = f.modo !== "consegna";totalDelivery();
     });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -705,10 +722,10 @@
       var tot = totaleOrdine();
       var msg = "Ciao Faccio's! Sono " + nome + ". Vorrei ordinare:\n" +
         righeOrdine().map(function (x) { return "• " + x[0] + ": " + euro(arrot(x[1])); }).join("\n") +
-        "\nTotale: " + euro(tot) + "\n" +
+        (consegna ? "\nSubtotale: " : "\nTotale: ") + euro(tot) + "\n" +
         (consegna ? "Consegna a domicilio: " + via + ", Sommacampagna (+" + euro(COSTO_CONSEGNA) + " consegna, totale " + euro(arrot(tot + COSTO_CONSEGNA)) + ")"
                   : "Lo ritiro al locale.") +
-        (f.note.trim() ? "\nNote: " + f.note.trim() : "");
+        (f.time ? "\nOrario richiesto: "+f.time : "") + (f.note.trim() ? "\nNote: " + f.note.trim() : "");
       window.open("https://wa.me/" + L.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
     });
   }
@@ -816,6 +833,7 @@
   /* ---------- Apri e chiudi ---------- */
   var apriDa = null;
   function apri(e) {
+    dialogo.classList.toggle("soloOrdine",stato.passo==="ordine"&&!ordine.panini.length);
     apriDa = e.currentTarget;
     document.documentElement.classList.add("gioco-aperto");
     if (dialogo.showModal) dialogo.showModal(); else dialogo.setAttribute("open", "");
@@ -835,7 +853,7 @@
   // pulsante nella categoria. Basta aggiungere data-apri-gioco a un link o
   // a un pulsante per farlo aprire il gioco.
   document.querySelectorAll("[data-apri-gioco]").forEach(function (el) {
-    el.addEventListener("click", function (e) { e.preventDefault(); apri(e); });
+    el.addEventListener("click", function (e) { e.preventDefault(); stato.passo="base"; apri(e); });
   });
 
   // Anteprima nel riquadro del menu: un hamburger di esempio, già con il
@@ -855,6 +873,69 @@
     disegna(svgAnteprima, "-anteprima" + n, false);
     stato = vero;
   });
+
+  // Una copia locale dei prodotti, senza recapiti o note.
+  const key='faccio-v5';
+  const catalog=JSON.stringify([M,window.DRINK]).split('').reduce((n,c)=>(Math.imul(31,n)+c.charCodeAt(0))|0,0);
+  function recipe(r) {
+    const b=r && Number.isInteger(r.base) && CAT.piatti[r.base];
+    if(!b || !(b.pani||['tondo']).includes(r.pane) || !Number.isInteger(r.ripieno) || r.ripieno<0 || r.ripieno>=(b.ripieni||['']).length || !Array.isArray(r.aggiunte) || r.aggiunte.length>12)return;
+    const a=r.aggiunte,side={};
+    for(const k of a){
+      if(typeof k!=='string'|| !Object.hasOwn(VOCE,k)||a.filter(x=>x===k).length>2)return;
+      if(VOCE[k].aParte && r.aParte?.[k])side[k]=true;
+    }
+    return {base:r.base,pane:r.pane,ripieno:r.ripieno,aggiunte:a,aParte:side,passo:'aggiunte',titolo:String(r.titolo||'').slice(0,32)};
+  }
+  function restore(){
+    try{
+      const data=JSON.parse(localStorage.getItem(key));
+      if(!data || data.catalog!==catalog)return;
+      ordine.extra={}; ordine.panini=[];
+      for(const [k,q] of Object.entries(data.extra))if(Object.hasOwn(PIATTI,k)&&Number.isSafeInteger(q)&&q>0)ordine.extra[k]=q;
+      const prev=stato;
+      for(const r of data.items){const s=recipe(r);if(s){stato=s;aggiungiPaninoAllOrdine()}}
+      stato=prev;
+    }catch{}
+  }
+  function sync(){
+    const n=ordine.panini.length+quantiExtra();
+    document.querySelectorAll('[data-cart]').forEach(x=>x.textContent='Carrello · '+n+(n?'  /  '+euro(totaleOrdine()):''));
+    try{localStorage.setItem(key,JSON.stringify({catalog,extra:ordine.extra,items:ordine.panini.map(x=>x.disegno)}))}catch{}
+  }
+  restore();
+  window.addEventListener('pageshow',()=>{restore();sync()});
+  document.querySelector('.testata__riga')?.insertAdjacentHTML('beforeend','<button class="gold" data-cart>Carrello</button>');
+  sync();
+  document.addEventListener('click',async e=>{
+    const t=e.target.closest('button');if(!t)return;
+    if(t.hasAttribute('data-cart')){stato.passo='ordine';apri({currentTarget:t})}
+    if(t.dataset.add && Object.hasOwn(PIATTI,t.dataset.add)){
+      const k=t.dataset.add;
+      ordine.extra[k]=(ordine.extra[k]||0)+1;sync();
+      const toast=$('toast');toast.textContent=PIATTI[k].nome+' aggiunto · '+euro(totaleOrdine());
+      toast.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>toast.hidden=true,2200)
+    }
+    if(t.id==='empty'){ordine.extra={};ordine.panini=[];ordine.form={nome:"",modo:"ritiro",via:"",note:""};mostraPasso('ordine',true)}
+    if(t.id==='random'){
+      stato.aggiunte=GRUPPI.slice(0,4).map(g=>g.voci[Math.floor(Math.random()*g.voci.length)].chiave);
+      stato.aParte={};ultimoNuovo=3;disegna();mostraPasso('aggiunte',true)
+    }
+    if(t.id==='share'){
+      const u=new URL('menu.html',location.href);u.hash='ricetta='+encodeURIComponent(JSON.stringify(stato));
+      try{await navigator.clipboard.writeText(u.href);t.textContent='Link copiato'}catch{prompt('Copia il link della ricetta',u.href)}
+    }
+  });
+  document.body.insertAdjacentHTML('beforeend','<div id="toast" role="status" hidden></div>');
+  comandi.addEventListener('input',e=>{if(e.target.id==='nickname')stato.titolo=e.target.value});
+  const dropZone=dialogo.querySelector('.gioco__scena');
+  let dragged;
+  comandi.addEventListener('dragstart',e=>{dragged=e.target.closest('[data-voce]');if(dragged)e.dataTransfer.setData('text/plain',dragged.textContent)});
+  dropZone.ondragover=e=>{if(dragged)e.preventDefault()};
+  dropZone.ondrop=e=>{e.preventDefault();dragged?.click();dragged=null};
+  if(location.hash.startsWith('#ricetta=')){
+    try{const r=recipe(JSON.parse(decodeURIComponent(location.hash.slice(9))));if(r){stato=r;apri({currentTarget:null})}}catch{}
+  }
 
   // Link diretto al gioco (es. dalla bio di Instagram): .../#crea-panino
   if (location.hash === "#crea-panino") {

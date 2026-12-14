@@ -31,7 +31,7 @@
   }
   function mancante(cosa) { return '<span class="da-inserire">[DA INSERIRE ' + cosa + "]</span>"; }
   function euro(p) {
-    if (typeof p !== "number") return '<span class="da-inserire">€ ?</span>';
+    if (typeof p !== "number") return '<small>Prezzo al banco</small>';
     return (p % 1 === 0 ? String(p) : p.toFixed(2).replace(".", ",")) + " €";
   }
   function minuti(hhmm) { var p = hhmm.split(":"); return (+p[0]) * 60 + (+p[1]); }
@@ -50,8 +50,8 @@
   ogni("[data-indicazioni]", function (a) { a.href = indicazioni; });
   ogni("[data-indirizzo]", function (el) { el.textContent = indirizzo; });
   ogni("[data-anno]", function (el) { el.textContent = new Date().getFullYear(); });
-  ogni("[data-ragione-sociale]", function (el) { el.innerHTML = L.ragioneSociale ? testo(L.ragioneSociale) : mancante("ragione sociale"); });
-  ogni("[data-piva]", function (el) { el.innerHTML = L.piva ? testo(L.piva) : mancante("P.IVA"); });
+  ogni("[data-ragione-sociale]", function (el) { el.innerHTML = L.ragioneSociale ? testo(L.ragioneSociale) : testo(L.nome); });
+  ogni("[data-piva]", function (el) { el.innerHTML = L.piva ? testo(L.piva) : ""; });
   if ($("indirizzo-completo")) $("indirizzo-completo").textContent = indirizzo;
   if ($("telefono-visibile")) {
     $("telefono-visibile").innerHTML = L.telefono ? 'Tel. <a href="tel:' + testo(L.telefono) + '">' + testo(L.telefonoVisibile || L.telefono) + "</a>" : mancante("telefono");
@@ -75,7 +75,7 @@
   }
 
   /* ---------- Orari e stato "aperto ora" ---------- */
-  var adesso = new Date();
+  var adesso = new Date(new Date().toLocaleString("en-US", {timeZone:"Europe\/Rome"}));
   var oggi = GIORNI[adesso.getDay()];
 
   function statoApertura() {
@@ -203,7 +203,7 @@
     var cartaDrink = $("menu").getAttribute("data-carta") === "drink";
     var fonte = cartaDrink ? D : M;
     var cats = fonte.categorie.map(function (c) {
-      if (c.drink) c.piatti = c.drink;
+      if (c.drink) return Object.assign({},c,{piatti:c.drink});
       return c;
     }).filter(function (c) { return (c.piatti && c.piatti.length) || c.aggiunte; });
     $("indice").innerHTML = cats.map(function (c) { return '<li><a href="#cat-' + testo(c.id) + '">' + testo(c.nome) + "</a></li>"; }).join("");

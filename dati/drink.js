@@ -63,10 +63,10 @@ window.DRINK = {
     {
       id: "aperitivo",
       nome: "Aperitivo",
-      descrizione: "Ogni sera dalle 17 alle 21, il drink arriva con gli snack.",
+      descrizione: "Dal lunedì al sabato dalle 17 alle 21, il drink arriva con gli snack.",
       drink: [
         { id: "spritz", nome: "Spritz", prezzo: null,
-          descrizione: "Prosecco, bitter, seltz, tanto ghiaccio e una fetta d'arancia. [DA VERIFICARE: quale bitter usate]",
+          descrizione: "Prosecco, bitter, seltz, tanto ghiaccio e una fetta d'arancia.",
           scheda: {
             bicchiere: "calice",
             colore: "#f2711c",
@@ -84,7 +84,7 @@ window.DRINK = {
               },
               fetta: [637, 407, 108]   // cerchio della fetta nella foto finale: x, y, raggio (pixel dell'originale)
             },
-            storia: "L'aperitivo veneto per eccellenza: bollicine, un bitter e uno spruzzo di seltz, con tanto ghiaccio e una fetta d'arancia. Fresco, leggermente amaro, fatto per cominciare la serata. Al Faccio's lo trovi ogni sera all'aperitivo, dalle 17 alle 21, con gli snack.",
+            storia: "L'aperitivo veneto per eccellenza: bollicine, un bitter e uno spruzzo di seltz, con tanto ghiaccio e una fetta d'arancia. Fresco, leggermente amaro, fatto per cominciare la serata. Al Faccio's lo trovi dal lunedì al sabato all'aperitivo, dalle 17 alle 21, con gli snack.",
             comeSiServe: "In un calice da vino pieno di ghiaccio, con una fetta d'arancia.",
             varianti: [
               { nome: "Aperol", testo: "La versione più dolce e leggera." },
@@ -94,7 +94,7 @@ window.DRINK = {
             ingredienti: [
               { nome: "Ghiaccio", tipo: "ghiaccio" },
               { nome: "Prosecco", parti: 3, colore: "#f2e2a2", bollicine: true },
-              { nome: "Aperol [DA VERIFICARE]", parti: 2, colore: "#f2711c" },
+              { nome: "Aperol", parti: 2, colore: "#f2711c" },
               { nome: "Seltz", parti: 1, colore: "#eef6f4", bollicine: true },
               { nome: "Fetta d'arancia", tipo: "guarnizione", forma: "arancia" }
             ]
