@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# [DA AGGIORNARE] quando avrai il dominio definitivo
+Sitemap: https://facciosbar.netlify.app/sitemap.xml

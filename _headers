@@ -1,0 +1,19 @@
+﻿# Impostazioni per Netlify (funzionano anche trascinando la cartella). Non serve modificarle.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Font: il browser li tiene in memoria a lungo
+/font/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Immagini: una settimana
+/img/*
+  Cache-Control: public, max-age=604800
+
+# File dati: il browser controlla sempre se ci sono novità
+/dati/*
+  Cache-Control: public, max-age=0, must-revalidate

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Menu · Faccio's Bar Sommacampagna</title>
+  <meta name="description" content="Il menu di Faccio's Bar a Sommacampagna: hamburger, panini della tradizione, crea il tuo panino, taglieri, spizzichi, patate, piatti dalla cucina e insalatone, con i prezzi.">
+  <meta name="theme-color" content="#15110d">
+  <link rel="canonical" href="https://facciosbar.netlify.app/menu.html">
+  <meta property="og:type" content="restaurant">
+  <meta property="og:title" content="Faccio's Bar · Sommacampagna">
+  <meta property="og:description" content="Burger, birre e cucina fino a tardi in Via Carrari 46.">
+  <meta property="og:image" content="https://facciosbar.netlify.app/img/bancone.webp">
+  <meta property="og:locale" content="it_IT">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="font/bitter.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="css/stile.css">
+</head>
+<body class="pagina-menu">
+  <a class="salta" href="#menu">Vai al menu</a>
+
+  <header class="testata">
+    <div class="contenitore testata__riga">
+      <a class="testata__logo" href="index.html" aria-label="Faccio's Bar, home">
+        <img src="img/logo.png" alt="" width="44" height="44">
+        <span>Faccio's</span>
+      </a>
+      <nav class="navigazione" aria-label="Principale">
+        <ul>
+          <li><a href="menu.html" aria-current="page">Menu</a></li>
+          <li><a href="drink.html">Drink</a></li>
+          <li><a href="#cat-componibili" data-apri-gioco>Crea il tuo panino</a></li>
+          <li><a href="index.html#locale">Il locale</a></li>
+          <li><a href="index.html#feste">Feste</a></li>
+          <li><a href="index.html#orari">Orari e dove</a></li>
+        </ul>
+      </nav>
+      <a class="bottone bottone--primario testata__chiama" data-tel href="index.html#orari">Chiama</a>
+    </div>
+  </header>
+
+  <main id="contenuto" class="carta">
+    <div class="testa-pagina">
+      <div class="contenitore">
+        <!-- Selettore tra le due carte: cucina e drink -->
+        <nav class="cambia-carta" aria-label="Scegli la carta">
+          <a href="menu.html" aria-current="page">Cucina</a>
+          <a href="drink.html">Drink</a>
+        </nav>
+        <p class="occhiello">Faccio's Bar · Sommacampagna</p>
+        <h1>Il menu</h1>
+        <p class="intro">Hamburger e panini sono tutti serviti con le patatine fritte. Si può ordinare anche da asporto o con consegna a domicilio.</p>
+        <p class="stato" data-stato></p>
+      </div>
+    </div>
+    <nav class="indice" aria-label="Categorie del menu">
+      <div class="contenitore"><ul id="indice"></ul></div>
+    </nav>
+    <div class="contenitore menu" id="menu"></div>
+  </main>
+
+  <footer class="piede notte">
+    <div class="contenitore">
+      <div class="piede__griglia">
+        <div class="piede__marchio">
+          <img src="img/logo.png" alt="Logo di Faccio's drink&amp;food Factory" width="72" height="72" loading="lazy">
+          <div>
+            <strong>Faccio's Bar</strong>
+            <span>drink&amp;food Factory</span><br>
+            <span data-indirizzo></span>
+          </div>
+        </div>
+        <div>
+          <h2>Il sito</h2>
+          <ul>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="drink.html">Drink</a></li>
+            <li><a href="#cat-componibili" data-apri-gioco>Crea il tuo panino</a></li>
+            <li><a href="index.html#orari">Orari e dove</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contatti</h2>
+          <ul id="link-contatti">
+            <li><a data-tel href="index.html#orari" data-tel-testo>Telefono</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="piede__fondo">
+        <span>© <span data-anno></span> <span data-ragione-sociale></span> · P.IVA <span data-piva></span></span>
+        <span><a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="barra-mobile" aria-label="Azioni rapide">
+    <a data-tel href="index.html#orari"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Chiama</a>
+    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg>Home</a>
+    <a data-indicazioni href="index.html#orari" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Indicazioni</a>
+  </nav>
+
+  <!-- ================= GIOCO "COMPONILO TU" ================= -->
+  <dialog class="gioco" id="gioco" aria-labelledby="gioco-titolo">
+    <div class="gioco__testa">
+      <h2 class="gioco__titolo" id="gioco-titolo">Componi il tuo panino</h2>
+      <button class="gioco__chiudi" id="gioco-chiudi" type="button" aria-label="Chiudi il gioco"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="gioco__scena">
+      <svg class="gioco__disegno" id="gioco-disegno" viewBox="0 0 400 320" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="gioco-descrizione"></svg>
+      <p class="sr-only" id="gioco-descrizione"></p>
+      <p class="gioco__conta" id="gioco-conta"></p>
+    </div>
+    <div class="gioco__comandi" id="gioco-comandi"></div>
+    <div class="gioco__piede">
+      <p class="gioco__totale">Totale <strong id="gioco-totale" aria-live="polite">—</strong></p>
+      <div class="gioco__navigazione">
+        <button class="bottone bottone--vuoto" id="gioco-indietro" type="button">Indietro</button>
+        <button class="bottone" id="gioco-avanti" type="button">Avanti</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="dati/locale.js"></script>
+  <script src="dati/orari.js"></script>
+  <script src="dati/menu.js"></script>
+  <script src="js/sito.js"></script>
+  <script src="js/panino.js"></script>
+</body>
+</html>

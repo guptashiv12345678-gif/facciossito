@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Faccio's Bar · Bar, pub e cucina a Sommacampagna</title>
+  <meta name="description" content="Bar-pub con cucina in Via Carrari 46 a Sommacampagna (VR). Hamburger, panini, taglieri e birre. Aperti dalle 17, cucina fino all'1:30 nel weekend. Asporto e consegna.">
+  <meta name="theme-color" content="#15110d">
+  <link rel="canonical" href="https://facciosbar.netlify.app/">
+  <meta property="og:type" content="restaurant">
+  <meta property="og:title" content="Faccio's Bar · Sommacampagna">
+  <meta property="og:description" content="Bar, pub e cucina in Via Carrari 46 a Sommacampagna.">
+  <meta property="og:image" content="https://facciosbar.netlify.app/img/bancone.webp">
+  <meta property="og:locale" content="it_IT">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="font/bitter.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="img/bancone.webp" as="image">
+  <link rel="stylesheet" href="css/stile.css">
+  <!-- Prima visita della sessione: la sala si accende e il ferro marchia
+       FACCIO'S sull'insegna. Dalla seconda volta (o con "riduci movimento")
+       si vede subito l'insegna già bruciata. -->
+  <script>
+    try {
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("faccios-marchio")) {
+        document.documentElement.classList.add("anima", "marchio-anima");
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <!-- Filtro delle venature del legno dell'insegna -->
+  <svg class="definizioni-svg" aria-hidden="true" focusable="false">
+    <filter id="venature" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.11" numOctaves="3" seed="12"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.06  0 0 0 0 0.03  0 0 0 0 0.012  1.7 0 0 0 -0.6"/>
+    </filter>
+  </svg>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+  <header class="testata">
+    <div class="contenitore testata__riga">
+      <a class="testata__logo" href="index.html" aria-label="Faccio's Bar, home">
+        <img src="img/logo.png" alt="" width="44" height="44">
+        <span>Faccio's</span>
+      </a>
+      <nav class="navigazione" aria-label="Principale">
+        <ul>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="drink.html">Drink</a></li>
+          <li><a href="#crea-panino" data-apri-gioco>Crea il tuo panino</a></li>
+          <li><a href="#locale">Il locale</a></li>
+          <li><a href="#feste">Feste</a></li>
+          <li><a href="#orari">Orari e dove</a></li>
+        </ul>
+      </nav>
+      <a class="bottone bottone--primario testata__chiama" data-tel href="#orari">Chiama</a>
+    </div>
+  </header>
+
+  <main id="contenuto">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero notte" aria-labelledby="hero-titolo">
+      <img class="hero__foto" src="img/bancone.webp" alt="" width="1360" height="764" fetchpriority="high">
+      <div class="contenitore hero__contenuto">
+        <p class="stato stato--pillola" data-stato data-entra style="--i:0"></p>
+        <!-- L'insegna di legno: il ferro rovente imprime "FACCIO'S".
+             Lo stato normale è quello FINALE (marchio già bruciato); l'animazione
+             parte con la classe "marchio-anima" su <html> (vedi js/sito.js). -->
+        <div class="insegna legno">
+          <svg class="legno__venature" aria-hidden="true" focusable="false"><rect width="100%" height="100%" filter="url(#venature)"/></svg>
+          <div class="marchio">
+            <h1 class="marchio__testo" id="hero-titolo">FACCIO'S<span class="sr-only"> Bar</span></h1>
+            <span class="marchio__brace marchio__brace--rossa" aria-hidden="true">FACCIO'S</span>
+            <span class="marchio__brace marchio__brace--ambra" aria-hidden="true">FACCIO'S</span>
+            <span class="fumo" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+            <span class="ferro__ombra" aria-hidden="true">FACCIO'S</span>
+            <span class="ferro" aria-hidden="true"><span class="ferro__manico"></span><span class="ferro__barra"></span><span class="ferro__lettere">FACCIO'S</span></span>
+            <!-- Tocca il marchio per rivedere l'animazione -->
+            <button class="marchio__replay" type="button" aria-label="Rivedi il marchio a fuoco"></button>
+          </div>
+        </div>
+        <p class="hero__sottotitolo" data-entra style="--i:1">Bar, pub e cucina in Via Carrari, Sommacampagna</p>
+        <p class="intro" data-entra style="--i:2">Aperti dalle 17, la cucina va fino all'1:30 nel weekend. Si mangia qui, si porta a casa o te lo portiamo noi.</p>
+        <div class="bottoni" data-entra style="--i:4">
+          <a class="bottone bottone--primario" href="menu.html">Guarda il menu</a>
+          <a class="bottone bottone--secondario" data-indicazioni href="#orari" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Indicazioni
+          </a>
+        </div>
+      </div>
+      <div class="contenitore" data-entra style="--i:5">
+        <ul class="dati-rapidi" aria-label="Informazioni utili">
+          <li><span class="etichetta">Oggi</span><span class="valore" id="oggi-bar"></span></li>
+          <li><span class="etichetta">Cucina</span><span class="valore" id="oggi-cucina"></span></li>
+          <li><span class="etichetta">Dove</span><a class="valore" data-indicazioni href="#orari" target="_blank" rel="noopener">Via Carrari 46</a></li>
+          <li><span class="etichetta">Anche a casa</span><span class="valore">Asporto e consegna</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= I PIÙ ORDINATI ================= -->
+    <section class="sezione carta" id="piatti" aria-labelledby="piatti-titolo">
+      <div class="contenitore">
+        <div class="testa-sezione testa-sezione--riga">
+          <div>
+            <p class="occhiello">Dalla cucina</p>
+            <h2 id="piatti-titolo">I più ordinati</h2>
+            <p class="intro">Hamburger fatti come si deve, tutti serviti con le patatine fritte.</p>
+          </div>
+          <a class="link-freccia" href="menu.html">Tutto il menu <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="forti" id="forti"></div>
+      </div>
+    </section>
+
+    <!-- ================= CREA IL TUO PANINO ================= -->
+    <section class="sezione notte" id="crea-panino" aria-labelledby="gioco-invito-titolo">
+      <div class="contenitore invito">
+        <div class="invito__scena">
+          <svg id="anteprima-panino" viewBox="0 0 400 320" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"></svg>
+        </div>
+        <div>
+          <p class="occhiello">Il gioco del Faccio's</p>
+          <h2 id="gioco-invito-titolo">Crea il tuo panino</h2>
+          <p class="intro">Guardalo crescere strato per strato e scopri subito quanto costa.</p>
+          <ol class="invito__passi">
+            <li><span><strong>Scegli la base:</strong> hamburger, piadina, panino, sandwich o cotoletta.</span></li>
+            <li><span><strong>Aggiungi gli ingredienti:</strong> formaggi, verdure, croccanti, salse.</span></li>
+            <li><span><strong>Aggiungi altri panini o piatti dal menu</strong> e ordina tutto su WhatsApp, o fallo vedere al bancone.</span></li>
+          </ol>
+          <button class="bottone bottone--primario" type="button" data-apri-gioco>Componilo tu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DA BERE =================
+         Anteprima della carta dei drink: le card vengono da dati/drink.js
+         (vedi js/sito.js). La carta completa è nella pagina drink.html. -->
+    <section class="sezione notte-2" id="da-bere" aria-labelledby="bere-titolo">
+      <div class="contenitore">
+        <div class="testa-sezione testa-sezione--riga">
+          <div>
+            <p class="occhiello">Al bancone</p>
+            <h2 id="bere-titolo">Da bere</h2>
+            <p class="intro">Aperitivo ogni sera dalle 17 alle 21, con gli snack. E una scelta di birre e alcolici ampia, con qualche etichetta che non trovi ovunque.</p>
+          </div>
+          <a class="link-freccia" href="drink.html">La carta dei drink <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="drink-griglia" id="drink-anteprima"></div>
+      </div>
+    </section>
+
+    <!-- ================= IL LOCALE ================= -->
+    <section class="sezione carta" id="locale" aria-labelledby="locale-titolo">
+      <div class="contenitore">
+        <div class="locale">
+          <div>
+            <p class="occhiello">Il locale</p>
+            <h2 id="locale-titolo">Ferro, mattoni e piastra accesa</h2>
+          </div>
+          <div class="locale__testo">
+            <p class="intro">Faccio's è un bar-pub con cucina a Sommacampagna. Dentro trovi griglie di ferro, mattoni a vista, tavoli in legno e una cucina che lavora fino a tardi.</p>
+            <p>Le cose che ci riescono meglio: <strong>hamburger fatti come si deve</strong> e una <strong>scelta di birre e alcolici</strong> ampia, con qualche etichetta che non trovi ovunque. Passa per l'aperitivo (ogni sera dalle 17 alle 21, con gli snack), resta per un burger.</p>
+          </div>
+        </div>
+        <div class="galleria" id="galleria"></div>
+        <figure class="recensione" id="recensione" hidden></figure>
+      </div>
+    </section>
+
+    <!-- ================= FESTE ================= -->
+    <section class="sezione notte" id="feste" aria-labelledby="feste-titolo">
+      <div class="contenitore">
+        <div class="feste">
+          <div>
+            <p class="occhiello">Feste e gruppi</p>
+            <h2 id="feste-titolo">Compleanno, laurea, cena di squadra?</h2>
+            <p class="intro">Scrivici quanti siete e che giorno: ti rispondiamo su WhatsApp e organizziamo insieme.</p>
+            <ul>
+              <li>Tavolata nel locale per gruppi</li>
+              <li>Feste private con il food truck, a casa tua o nel posto che scegli</li>
+            </ul>
+          </div>
+          <div class="bottoni">
+            <a class="bottone bottone--primario" id="feste-whatsapp" href="#orari" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+              Scrivici su WhatsApp
+            </a>
+            <a class="bottone bottone--secondario" data-tel href="#orari">Chiama</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ORARI E DOVE ================= -->
+    <section class="sezione carta" id="orari" aria-labelledby="orari-titolo">
+      <div class="contenitore dove">
+        <div>
+          <p class="occhiello">Orari e dove</p>
+          <h2 id="orari-titolo">Ti aspettiamo in Via Carrari</h2>
+          <address>
+            <strong>Faccio's Bar</strong>
+            <span id="indirizzo-completo"></span><br>
+            <span id="telefono-visibile"></span>
+          </address>
+          <p class="secondario">Comodo da Caselle, Custoza, Sona e Verona ovest.</p>
+          <ul class="chips" id="servizi" aria-label="Servizi"></ul>
+          <div class="bottoni">
+            <a class="bottone bottone--primario" data-indicazioni href="#" target="_blank" rel="noopener">Indicazioni</a>
+            <a class="bottone bottone--secondario" data-tel href="#orari">Chiama</a>
+          </div>
+          <div class="mappa" id="mappa">
+            <div>
+              <p>La mappa è di Google Maps. Se la apri, Google può raccogliere dati sulla tua visita (vedi la <a href="cookie.html">cookie policy</a>).</p>
+              <button class="bottone bottone--secondario" type="button" id="carica-mappa">Mostra la mappa</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="avviso" id="avviso" role="status" hidden></p>
+          <table class="orari">
+            <caption>Orari</caption>
+            <thead><tr><th scope="col">Giorno</th><th scope="col">Bar</th><th scope="col">Cucina</th></tr></thead>
+            <tbody id="tabella-orari"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="piede notte">
+    <div class="contenitore">
+      <div class="piede__griglia">
+        <div class="piede__marchio">
+          <img src="img/logo.png" alt="Logo di Faccio's drink&amp;food Factory" width="72" height="72" loading="lazy">
+          <div>
+            <strong>Faccio's Bar</strong>
+            <span>drink&amp;food Factory</span><br>
+            <span data-indirizzo></span>
+          </div>
+        </div>
+        <div>
+          <h2>Il sito</h2>
+          <ul>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="drink.html">Drink</a></li>
+            <li><a href="#crea-panino" data-apri-gioco>Crea il tuo panino</a></li>
+            <li><a href="#orari">Orari e dove</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contatti</h2>
+          <ul id="link-contatti">
+            <li><a data-tel href="#orari" data-tel-testo>Telefono</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="piede__fondo">
+        <span>© <span data-anno></span> <span data-ragione-sociale></span> · P.IVA <span data-piva></span></span>
+        <span><a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="barra-mobile" aria-label="Azioni rapide">
+    <a data-tel href="#orari"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Chiama</a>
+    <a href="menu.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Menu</a>
+    <a data-indicazioni href="#orari" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Indicazioni</a>
+  </nav>
+
+  <!-- ================= GIOCO "COMPONILO TU" ================= -->
+  <dialog class="gioco" id="gioco" aria-labelledby="gioco-titolo">
+    <div class="gioco__testa">
+      <h2 class="gioco__titolo" id="gioco-titolo">Componi il tuo panino</h2>
+      <button class="gioco__chiudi" id="gioco-chiudi" type="button" aria-label="Chiudi il gioco"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="gioco__scena">
+      <svg class="gioco__disegno" id="gioco-disegno" viewBox="0 0 400 320" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="gioco-descrizione"></svg>
+      <p class="sr-only" id="gioco-descrizione"></p>
+      <p class="gioco__conta" id="gioco-conta"></p>
+    </div>
+    <div class="gioco__comandi" id="gioco-comandi"></div>
+    <div class="gioco__piede">
+      <p class="gioco__totale">Totale <strong id="gioco-totale" aria-live="polite">—</strong></p>
+      <div class="gioco__navigazione">
+        <button class="bottone bottone--vuoto" id="gioco-indietro" type="button">Indietro</button>
+        <button class="bottone" id="gioco-avanti" type="button">Avanti</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="dati/locale.js"></script>
+  <script src="dati/orari.js"></script>
+  <script src="dati/menu.js"></script>
+  <script src="dati/drink.js"></script>
+  <script src="dati/galleria.js"></script>
+  <script src="dati/recensioni.js"></script>
+  <script src="js/sito.js"></script>
+  <script src="js/panino.js"></script>
+</body>
+</html>

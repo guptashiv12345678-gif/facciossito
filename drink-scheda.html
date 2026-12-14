@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Titolo e descrizione vengono aggiornati da js/drink-scheda.js
+       con il nome del drink scelto (drink-scheda.html?d=spritz) -->
+  <title>Drink · Faccio's Bar Sommacampagna</title>
+  <meta name="description" content="La scheda del drink: ingredienti, dosi e come si serve, al Faccio's Bar di Sommacampagna.">
+  <meta name="theme-color" content="#15110d">
+  <link rel="canonical" href="https://facciosbar.netlify.app/drink.html">
+  <meta property="og:type" content="restaurant">
+  <meta property="og:title" content="Drink · Faccio's Bar Sommacampagna">
+  <meta property="og:image" content="https://facciosbar.netlify.app/img/bancone.webp">
+  <meta property="og:locale" content="it_IT">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="font/bitter.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="css/stile.css">
+</head>
+<body class="pagina-scheda">
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+  <header class="testata">
+    <div class="contenitore testata__riga">
+      <a class="testata__logo" href="index.html" aria-label="Faccio's Bar, home">
+        <img src="img/logo.png" alt="" width="44" height="44">
+        <span>Faccio's</span>
+      </a>
+      <nav class="navigazione" aria-label="Principale">
+        <ul>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="drink.html" aria-current="page">Drink</a></li>
+          <li><a href="index.html#crea-panino">Crea il tuo panino</a></li>
+          <li><a href="index.html#locale">Il locale</a></li>
+          <li><a href="index.html#feste">Feste</a></li>
+          <li><a href="index.html#orari">Orari e dove</a></li>
+        </ul>
+      </nav>
+      <a class="bottone bottone--primario testata__chiama" data-tel href="index.html#orari">Chiama</a>
+    </div>
+  </header>
+
+  <!-- ================= SCHEDA DEL DRINK =================
+       Tutto il contenuto viene da dati/drink.js (campo "scheda" del drink)
+       ed è disegnato da js/drink-scheda.js. Il colore del drink diventa
+       il tema della pagina (variabili --drink sul <main>). -->
+  <main id="contenuto" class="scheda-drink notte">
+    <div class="contenitore scheda-drink__griglia">
+      <div class="scheda-drink__scena">
+        <!-- Il bicchiere: disegnato e animato da js/drink-scheda.js -->
+        <svg class="bicchiere" id="bicchiere" viewBox="0 0 240 330" role="img" aria-labelledby="bicchiere-descrizione"></svg>
+        <p class="sr-only" id="bicchiere-descrizione"></p>
+        <p class="scheda-drink__didascalia" id="didascalia" aria-hidden="true"></p>
+        <!-- Su telefono: gli step della ricetta sotto il bicchiere (li riempie js/drink-scheda.js) -->
+        <ol class="passi-mobile" id="passi-mobile" aria-hidden="true"></ol>
+        <button class="bottone bottone--secondario scheda-drink__rifallo" id="rifallo" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>
+          <span id="rifallo-testo">Rifallo</span>
+        </button>
+      </div>
+      <div class="scheda-drink__testo" id="scheda">
+        <noscript>
+          <h1>La scheda del drink</h1>
+          <p>Per vedere la scheda attiva JavaScript, oppure guarda la <a href="drink.html">carta dei drink</a>.</p>
+        </noscript>
+      </div>
+    </div>
+  </main>
+
+  <footer class="piede notte">
+    <div class="contenitore">
+      <div class="piede__griglia">
+        <div class="piede__marchio">
+          <img src="img/logo.png" alt="Logo di Faccio's drink&amp;food Factory" width="72" height="72" loading="lazy">
+          <div>
+            <strong>Faccio's Bar</strong>
+            <span>drink&amp;food Factory</span><br>
+            <span data-indirizzo></span>
+          </div>
+        </div>
+        <div>
+          <h2>Il sito</h2>
+          <ul>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="drink.html">Drink</a></li>
+            <li><a href="index.html#crea-panino">Crea il tuo panino</a></li>
+            <li><a href="index.html#orari">Orari e dove</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contatti</h2>
+          <ul id="link-contatti">
+            <li><a data-tel href="index.html#orari" data-tel-testo>Telefono</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="piede__fondo">
+        <span>© <span data-anno></span> <span data-ragione-sociale></span> · P.IVA <span data-piva></span></span>
+        <span><a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="barra-mobile" aria-label="Azioni rapide">
+    <a data-tel href="index.html#orari"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Chiama</a>
+    <a href="drink.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l-5 7v6l3 3H8l3-3v-6z"/></svg>Drink</a>
+    <a data-indicazioni href="index.html#orari" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Indicazioni</a>
+  </nav>
+
+  <script src="dati/locale.js"></script>
+  <script src="dati/orari.js"></script>
+  <script src="dati/drink.js"></script>
+  <script src="dati/bicchieri.js"></script>
+  <script src="js/sito.js"></script>
+  <script src="js/drink-scheda.js"></script>
+</body>
+</html>
